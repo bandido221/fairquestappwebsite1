@@ -576,7 +576,7 @@
     <div class="menu-row-1">
       <div class="menu-left">
         <a class="topnav-logo" href="/index.html">
-          <img src="/images/logo.png" alt="FairQuest" class="logo-icon" />
+          <img id="siteLogo" src="/images/logo.png" alt="FairQuest" class="logo-icon" />
         </a>
         <a class="menu-btn" href="/fairs/explore.html">🔍 Fairs</a>
         <a class="menu-btn" id="topMenuSocialButton" href="#" onclick="openSocial()" style="display:none;">👥 Social</a>
@@ -793,42 +793,56 @@ function applyManualLocation() {
 }
 </script>
 
-<!-- ===== FAIR OF THE MONTH: edit only the CONFIG below ===== -->
-<a id="fairOfMonthCard" href="#" target="_blank" rel="noopener"
-   style="display:none; text-decoration:none; background:rgba(214,197,126,0.88); border-radius:12px;
-          box-shadow:0 4px 10px rgba(0,0,0,0.3); margin:20px auto 40px auto; padding:26px;
-          max-width:700px; text-align:center; color:#000;">
-  <h2 style="font-family:'Cinzel',serif; font-size:1.4rem; margin:0 0 4px 0;">🏰 Fair of the Month</h2>
-  <div id="fomName" style="font-family:'Cinzel',serif; font-size:1.2rem; font-weight:bold; margin-bottom:12px;"></div>
-  <img id="fomImage" src="" alt="" loading="lazy"
-       style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; display:block; margin-bottom:12px;" />
-  <div style="font-size:0.95rem; font-weight:bold;">Tap to visit their website →</div>
-</a>
+<!-- ===== FAIR OF THE MONTH: edit only the FAIRS list below ===== -->
+<div id="fairOfMonthWrap"></div>
 
 <script>
 (function fairOfTheMonth() {
-  // ===== CONFIG: change these for each new fair =====
-  const CONFIG = {
-    name:      "Sarasota Medieval Fair",
-    website:   "https://www.sarasotamedievalfair.com/",
-    image:     "https://www.sarasotamedievalfair.com/_wss/clients/270/assets/c270_homepage_slideshow/20250728105204691.jpeg",
-    showFrom:  "2026-11-24",   // first day the card shows (YYYY-MM-DD)
-    showUntil: "2026-12-07"    // last day the card shows (YYYY-MM-DD)
-  };
+  // ===== CONFIG: add, remove or edit fairs here =====
+  const FAIRS = [
+    {
+      id:        1018,   // Sarasota
+      name:      "Sarasota Medieval Fair",
+      image:     "https://www.sarasotamedievalfair.com/_wss/clients/270/assets/c270_homepage_slideshow/20250728105204691.jpeg",
+      showFrom:  "2026-11-24",
+      showUntil: "2026-12-07"
+    },
+    {
+      id:        990,   // Orlando
+      name:      "Orlando Renaissance Festival",
+      image:     "https://www.orlandorenaissancefestival.com/uploads/1/3/2/1/132145859/published/untitled-72-x-25-in-1.png?1772808545",
+      showFrom:  "2026-12-04",
+      showUntil: "2026-12-21"
+    }
+  ];
   // ===================================================
 
-  const now   = new Date();
-  const start = new Date(CONFIG.showFrom  + "T00:00:00");
-  const end   = new Date(CONFIG.showUntil + "T23:59:59");
-  if (now < start || now > end) return;
+  const now  = new Date();
+  const wrap = document.getElementById("fairOfMonthWrap");
 
-  const card = document.getElementById("fairOfMonthCard");
-  card.href = CONFIG.website;
-  document.getElementById("fomName").textContent = CONFIG.name;
-  const img = document.getElementById("fomImage");
-  img.src = CONFIG.image;
-  img.alt = CONFIG.name;
-  card.style.display = "block";
+  FAIRS.forEach(f => {
+    if (!f.id) return;
+    const start = new Date(f.showFrom  + "T00:00:00");
+    const end   = new Date(f.showUntil + "T23:59:59");
+    if (now < start || now > end) return;
+
+    const a = document.createElement("a");
+    a.href = "/fairs/fair_detail.html?id=" + encodeURIComponent(f.id);
+    a.style.cssText = "display:block; text-decoration:none; background:rgba(214,197,126,0.88); " +
+      "border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); margin:20px auto 40px auto; " +
+      "padding:26px; max-width:700px; text-align:center; color:#000;";
+    const imgHtml = f.image
+      ? '<img loading="lazy" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; display:block; margin-bottom:12px;" />'
+      : '';
+    a.innerHTML =
+      '<h2 style="font-family:\'Cinzel\',serif; font-size:1.4rem; margin:0 0 4px 0;">🏰 Fair of the Month</h2>' +
+      '<div style="font-family:\'Cinzel\',serif; font-size:1.2rem; font-weight:bold; margin-bottom:12px;"></div>' +
+      imgHtml +
+      '<div style="font-size:0.95rem; font-weight:bold;">Tap to view this fair →</div>';
+    a.children[1].textContent = f.name;
+    if (f.image) { a.children[2].src = f.image; a.children[2].alt = f.name; }
+    wrap.appendChild(a);
+  });
 })();
 </script>
 
@@ -1698,5 +1712,87 @@ document.getElementById('feedbackModal').addEventListener('click', function(e) {
   if (e.target === this) closeFeedbackModal();
 });
 </script>
+<!-- ===== CHRISTMAS: logo swap + idle snow. Edit only the dates below ===== -->
+<script>
+(function christmasTheme() {
+  // ===== CONFIG =====
+  const XMAS_FROM  = "2026-12-04";   // first day (YYYY-MM-DD)
+  const XMAS_UNTIL = "2026-12-27";   // last day (YYYY-MM-DD)
+  const XMAS_LOGO  = "/images/FQchrismas.jpg";
+  const IDLE_MS    = 1000;           // milliseconds of no activity before snow starts
+  // ==================
+
+  const now = new Date();
+  if (now < new Date(XMAS_FROM + "T00:00:00") || now > new Date(XMAS_UNTIL + "T23:59:59")) return;
+
+  const logo = document.getElementById("siteLogo");
+  if (logo) logo.src = XMAS_LOGO;
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "position:fixed; inset:0; width:100%; height:100%; pointer-events:none; " +
+    "z-index:9998; opacity:0; transition:opacity 0.6s ease;";
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+
+  let W = 0, H = 0, flakes = [], running = false, raf = null, idleTimer = null;
+  const COUNT = window.innerWidth < 768 ? 35 : 80;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function makeFlake() {
+    return { x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 2.5,
+             s: 0.6 + Math.random() * 1.2, d: Math.random() * Math.PI * 2 };
+  }
+  function init() { resize(); flakes = Array.from({ length: COUNT }, makeFlake); }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath();
+    flakes.forEach(f => {
+      f.d += 0.01;
+      f.y += f.s;
+      f.x += Math.sin(f.d) * 0.6;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    raf = requestAnimationFrame(draw);
+  }
+
+  function startSnow() {
+    if (running) return;
+    running = true;
+    canvas.style.opacity = "1";
+    draw();
+  }
+  function stopSnow() {
+    if (!running) return;
+    running = false;
+    canvas.style.opacity = "0";
+    setTimeout(() => {
+      if (!running) { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+    }, 650);
+  }
+  function activity() {
+    stopSnow();
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(startSnow, IDLE_MS);
+  }
+
+  init();
+  window.addEventListener("resize", init);
+  ["mousemove", "mousedown", "wheel", "scroll", "touchstart", "touchmove", "keydown"]
+    .forEach(ev => window.addEventListener(ev, activity, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopSnow(); else activity(); });
+  activity();
+})();
+</script>
+
 </body>
 </html>

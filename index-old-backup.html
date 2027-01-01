@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FairQuest | Discover Renaissance Fairs FairQuest App | Renaissance Fair Finder & Festival Companion</title>
+
+    
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Domine&display=swap" rel="stylesheet">
+  
+
+    <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HP222J86X0"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HP222J86X0');
+  </script>
+
+ 
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  :root {
+    --gold:        #c9a84c;
+    --gold-light:  #f1df99;
+    --gold-dark:   #8a6a1a;
+    --parchment:   rgba(241, 223, 153, 0.93);
+    --parchment-2: rgba(214, 197, 126, 0.90);
+    --ink:         #1e1208;
+    --ink-2:       #3b1f1f;
+    --bg:          #0d0a04;
+    --card-radius: 16px;
+  }
+
+  body {
+    font-family: 'Domine', serif;
+    background: var(--bg);
+    color: var(--gold-light);
+    margin: 0;
+    padding: 0;
+    padding-top: 70px;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(180,130,40,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(100,60,10,0.15) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── TOP MENU ── */
+  .top-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(13, 10, 4, 0.95);
+    display: flex;
+    justify-content: center;
+    z-index: 9999;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .menu-inner {
+    width: 100%;
+    max-width: 760px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-row-1 {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-left, .menu-right {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .menu-left a:not(.topnav-logo), .menu-right a {
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .menu-left a:not(.topnav-logo):hover, .menu-right a:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: rgba(201,168,76,0.55);
+    color: var(--gold-light);
+  }
+
+  .menu-btn {
+    background: rgba(201,168,76,0.10) !important;
+  }
+
+  .topnav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .topnav-logo img.logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .topnav-logo img.menu-banner {
+    height: 30px;
+    width: auto;
+    border-radius: 6px;
+  }
+
+  .menu-email-bar {
+    width: 100%;
+    text-align: center;
+    margin-top: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--gold);
+  }
+
+  @media (max-width: 768px) {
+    .menu-left a, .menu-right a {
+      font-size: 0.8rem;
+      padding: 5px 8px;
+    }
+  }
+
+  /* ── IMAGES ── */
+  .top-banner {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    margin: 0 auto 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    width: 120px;
+    display: block;
+    margin: 0 auto 20px;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.3));
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    margin: 20px 0;
+    color: var(--gold-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    padding: 0 10px;
+    color: var(--gold-light);
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 40px 10px; }
+    h1 { font-size: 2rem; }
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    background: transparent;
+    color: var(--gold);
+    font-weight: bold;
+    padding: 11px 22px;
+    border: 1.5px solid rgba(201,168,76,0.5);
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Domine', serif;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: rgba(201,168,76,0.7);
+    color: var(--gold-light);
+  }
+
+  .explore-btn {
+    font-size: 1.2rem;
+    padding: 14px 30px;
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .explore-btn:hover {
+    background: rgba(201,168,76,0.25);
+  }
+
+  .button-group, .button-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    .button-group { flex-direction: column; align-items: center; }
+  }
+
+  /* ── CARDS ── */
+  #nearbyFairsCard,
+  #spotlightCard1,
+  #spotlightCard2,
+  #earlyTesterCard,
+  #eventAdCard,
+  .spotlight-wrapper > div {
+    background: var(--parchment) !important;
+    border-radius: var(--card-radius) !important;
+    box-shadow:
+      0 2px 0 rgba(201,168,76,0.35),
+      0 8px 28px rgba(0,0,0,0.55),
+      inset 0 1px 0 rgba(255,255,255,0.3) !important;
+    border: 1px solid rgba(201,168,76,0.4) !important;
+    color: #111 !important;
+    position: relative;
+    z-index: 1;
+  }
+
+#nearbyFairsCard *,
+#spotlightCard1 *,
+#spotlightCard2 *,
+#earlyTesterCard *,
+#eventAdCard * {
+  color: #111 !important;
+}
+
+/* Safari-only fix for yellow-on-yellow text bug */
+@supports (-webkit-touch-callout: none) {
+  #nearbyFairsCard *,
+  #spotlightCard1 *,
+  #spotlightCard2 *,
+  #earlyTesterCard *,
+  #eventAdCard * {
+    -webkit-text-fill-color: #111 !important;
+  }
+}
+
+  /* ── SECTIONS ── */
+  #about-fairquest,
+  #about-fairquest + section,
+  section {
+    position: relative;
+    z-index: 1;
+    color: var(--gold-light);
+  }
+
+  #about-fairquest h2,
+  section h2 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold-light);
+    font-size: 1.7rem;
+    margin-bottom: 12px;
+  }
+
+  #about-fairquest p,
+  section p {
+    color: var(--gold-light);
+  }
+
+  /* ── SELECT / INPUTS ── */
+  select, input[type="text"] {
+    background: rgba(241,223,153,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: 'Domine', serif;
+  }
+
+  select option {
+    background: #1a1208;
+    color: var(--gold-light);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    font-size: 0.85rem;
+    padding: 20px;
+    color: var(--gold);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 8px;
+    opacity: 0.8;
+  }
+
+  footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  .social-icons {
+    margin-top: 20px;
+  }
+
+  .social-icons a {
+    display: inline-flex;
+    margin: 0 10px;
+    color: var(--gold-light);
+    transition: color 0.3s;
+  }
+
+  .social-icons a:hover {
+    color: var(--gold);
+  }
+
+  /* ── MODAL ── */
+  #resetPasswordModal .modal-content {
+    background: #fdf7e1;
+    color: #3b1f1f;
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 12px;
+  }
+
+  #resetPasswordModal button {
+    background: #8a1a1a;
+  }
+
+  /* ── LOCATION FORM ── */
+  #locationForm {
+    background: rgba(13,10,4,0.8) !important;
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+  }
+
+  #locationForm input {
+    background: rgba(241,223,153,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold-light);
+    border-radius: 6px;
+    padding: 8px;
+  }
+
+  #locationForm button {
+    background: var(--gold) !important;
+    color: #111 !important;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  /* ── PRIMARY BUTTONS ROW ── */
+  .primary-buttons .btn {
+    font-size: 1.15rem;
+    background: rgba(201,168,76,0.15);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+
+  .primary-buttons .btn:hover {
+    background: rgba(201,168,76,0.28);
+  }
+
+  /* ── APP TESTING INVITE MODAL ── */
+#testInviteModal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.82);
+  display: none; justify-content: center; align-items: center;
+  z-index: 99999;
+}
+#testInviteModal .beta-box {
+  background: #1a1208;
+  border: 1px solid rgba(201,168,76,0.45);
+  border-radius: 14px;
+  padding: 30px 28px;
+  max-width: 460px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+}
+#testInviteModal h3 {
+  font-family: 'Cinzel', serif;
+  color: #f1df99;
+  margin: 0 0 14px 0;
+  font-size: 1.3rem;
+}
+#testInviteModal p {
+  color: #e0d0a0;
+  font-size: 0.97rem;
+  margin: 0 0 22px 0;
+  line-height: 1.6;
+}
+#testInviteModal .test-actions {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#testInviteModal .test-btn-join,
+#testInviteModal .test-btn-message {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  padding: 10px 22px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+#testInviteModal .test-btn-join {
+  background: rgba(201,168,76,0.2);
+  border: 1.5px solid rgba(201,168,76,0.6);
+  color: #f1df99;
+}
+#testInviteModal .test-btn-join:hover { background: rgba(201,168,76,0.35); }
+#testInviteModal .test-btn-message {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.35);
+  color: #c9a84c;
+}
+#testInviteModal .test-btn-message:hover { background: rgba(201,168,76,0.15); }
+#testInviteModal button.test-close {
+  background: transparent;
+  border: none;
+  color: #a08a55;
+  font-family: 'Domine', serif;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── FEEDBACK MODAL ── */
+#feedbackModal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.82);
+  display: none; justify-content: center; align-items: center;
+  z-index: 99999;
+}
+#feedbackModal .feedback-box {
+  background: #1a1208;
+  border: 1px solid rgba(201,168,76,0.45);
+  border-radius: 14px;
+  padding: 28px 26px;
+  max-width: 440px;
+  width: 90%;
+  text-align: left;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+}
+#feedbackModal h3 {
+  font-family: 'Cinzel', serif;
+  color: #f1df99;
+  margin: 0 0 6px 0;
+  font-size: 1.2rem;
+}
+#feedbackModal .fb-page-tag {
+  display: inline-block;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: #c9a84c;
+  font-size: 0.78rem;
+  padding: 2px 9px;
+  border-radius: 5px;
+  margin-bottom: 14px;
+}
+#feedbackModal label {
+  display: block;
+  color: #c9a84c;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+  margin-top: 12px;
+}
+#feedbackModal input, #feedbackModal textarea {
+  width: 100%;
+  background: rgba(241,223,153,0.08);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: #f1df99;
+  border-radius: 7px;
+  padding: 9px 10px;
+  font-family: 'Domine', serif;
+  font-size: 0.93rem;
+  box-sizing: border-box;
+}
+#feedbackModal textarea { height: 100px; resize: vertical; }
+#feedbackModal .fb-actions {
+  display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end;
+}
+#feedbackModal .fb-btn-send {
+  background: rgba(201,168,76,0.2);
+  border: 1.5px solid rgba(201,168,76,0.6);
+  color: #f1df99;
+  font-family: 'Cinzel', serif;
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.93rem;
+  transition: background 0.2s;
+}
+#feedbackModal .fb-btn-send:hover { background: rgba(201,168,76,0.35); }
+#feedbackModal .fb-btn-cancel {
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.25);
+  color: #c9a84c;
+  font-family: 'Domine', serif;
+  padding: 9px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.93rem;
+}
+#feedbackModal .fb-status {
+  font-size: 0.88rem;
+  margin-top: 10px;
+  text-align: center;
+  color: #a0e0a0;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-menu">
+  <div class="menu-inner">
+    <div class="menu-row-1">
+      <div class="menu-left">
+        <a class="topnav-logo" href="/index.html">
+          <img id="siteLogo" src="/images/logo.png" alt="FairQuest" class="logo-icon" />
+        </a>
+        <a class="menu-btn" href="/fairs/explore.html">🔍 Fairs</a>
+        <a class="menu-btn" id="topMenuSocialButton" href="#" onclick="openSocial()" style="display:none;">👥 Social</a>
+      </div>
+      <div class="menu-right" id="menuRight">
+        <a class="menu-btn" href="#" onclick="openFeedbackModal(); return false;">📣 Feedback – Home</a>
+      </div>
+    </div>
+    <div id="menuEmail" class="menu-email-bar"></div>
+  </div>
+</div>
+
+  <header>
+    <h1>Welcome to FairQuest</h1>
+    <p>
+      Your gateway to magical weekends! Discover upcoming Renaissance fairs, apply as a vendor or performer,
+      and join our growing community of fairgoers.
+    </p>
+    <p>FairQuest is the ultimate Renaissance festival companion. Whether people call it “Fair Quest,” “FairQuest app,”
+      or “Fair Quest festival finder,” this is the place to discover, apply, and attend your favorite renfairs.</p>
+  <section style="max-width:760px; margin:20px auto; padding:0 18px; text-align:left;">
+  <h2 style="font-family:'Cinzel',serif; margin-bottom:10px; font-size:1.5rem;">
+   
+</section>
+
+    </header>
+
+<div class="button-row" style="margin-bottom:8px;">
+  <a class="btn explore-btn" href="/fairs/explore.html">🎪 Explore Fairs</a>
+</div>
+
+<div class="button-row" style="margin-bottom:8px;">
+  <a class="btn explore-btn" href="/artist/art_gallery.html">🎨 Art Gallery</a>
+</div>
+
+<div class="button-row" style="margin-bottom:8px;">
+  <a class="btn explore-btn" href="/guide/guide_index.html">📖 Guide</a>
+</div>
+
+<div class="button-row primary-buttons">
+  <a class="btn" href="/vendor_performer/vendor_list.html">🧺 Vendor List</a>
+  <a class="btn" href="/vendor_performer/performer_list.html">🎭 Performer List</a>
+  <a class="btn" href="/vendor_performer/food_vendor_list.html">🍖 Food Vendors</a>
+  <a class="btn" id="artistListButton" href="/artist/artist_list.html" style="display:none;">🎨 Artist List</a>
+  <a class="btn" id="socialButton" href="#" onclick="openSocial()" style="display:none;">👥 Social</a>
+</div>
+
+<div class="button-row">
+  <a class="btn" id="vendorButton" href="#" onclick="requireLoginAndRedirect('vendor_performer/vendor/application.html')">🧺 Apply Vendor</a>
+  <a class="btn" id="performerButton" href="#" onclick="requireLoginAndRedirect('vendor_performer/performer/application.html')">🎭 Apply Performer</a>
+  <a class="btn" id="foodVendorButton" href="#" onclick="requireLoginAndRedirect('food_vendor/apply_food_vendor.html')">🍔 Food Vendor</a>
+  <a class="btn" id="artistButton" href="#" onclick="requireLoginAndRedirect('/artist/artist_application.html')">🎨 Apply Artist</a>
+  <a class="btn" href="/how_to/help_center.html">❓ Help Center</a>
+</div>
+
+<div class="button-row" style="margin-bottom:4px;">
+<a class="btn" href="#" onclick="requireLoginAndRedirect('fair_admin/fair_verification/fair-access.html')"
+   style="background:rgba(201,168,76,0.15); border-color:var(--gold); color:var(--gold-light); font-size:1.1rem;">
+  🏰 Fair Owner
+</a>
+</div>
+<div style="text-align:center; max-width:480px; margin:0 auto 20px auto; font-size:0.88rem; color:rgba(241,223,153,0.7); padding:0 12px;">
+  Are you a Renaissance fair organizer? Click here to register your fair on FairQuest and start managing vendor applications, your fair page, and more.
+</div>
+
+<div id="eventAdCard"
+     style="display:none; margin:20px auto; padding:18px; max-width:700px; align-items:center; gap:16px;">
+  <img src="/images/ads/pirates_neverland.jpg"
+       alt="Pirates in Neverland - August 8 2026"
+       onclick="openAdImageModal()"
+       style="width:90px; height:138px; object-fit:cover; border-radius:8px; flex-shrink:0;
+              box-shadow:0 2px 6px rgba(0,0,0,0.3); cursor:zoom-in;" />
+  <div style="flex:1; min-width:0;">
+    <h3 style="font-family:'Cinzel',serif; margin:0 0 4px 0; font-size:1.15rem; color:#7a1f10;">
+      Pirates in Neverland
+    </h3>
+    <p style="margin:0 0 8px 0; font-size:0.88rem; line-height:1.4;">
+      Aug 8, 2026 · 7pm–Midnight · 21+ event. Cash bar, vendor market, costume contest, onsite camping.
+    </p>
+    <a href="https://centralmorenfest.net" target="_blank" rel="noopener"
+       style="display:inline-block; background:#111; color:#f1df99; font-family:'Cinzel',serif;
+              font-size:0.75rem; padding:6px 12px; border-radius:6px; text-decoration:none;">
+      See Details →
+    </a>
+  </div>
+</div>
+
+<div id="adImageModal"
+     onclick="closeAdImageModal()"
+     style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.92); z-index:99999;
+            justify-content:center; align-items:center; cursor:zoom-out; padding:20px;">
+  <img src="/images/ads/pirates_neverland.jpg"
+       alt="Pirates in Neverland full poster"
+       style="max-width:100%; max-height:90vh; border-radius:8px; box-shadow:0 8px 32px rgba(0,0,0,0.7);" />
+</div>
+
+<script>
+function openAdImageModal() {
+  document.getElementById('adImageModal').style.display = 'flex';
+}
+function closeAdImageModal() {
+  document.getElementById('adImageModal').style.display = 'none';
+}
+(function initEventAdCard() {
+  const eventEnds = new Date('2026-08-09T00:00:00-05:00');
+  if (new Date() < eventEnds) {
+    document.getElementById('eventAdCard').style.display = 'flex';
+  }
+})();
+</script>
+
+<div id="nearbyFairsCard"
+     style="background:rgba(214,197,126,0.88); border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+            margin:20px auto 40px auto; padding:26px; max-width:700px; text-align:center; color:#000;">
+            <h2 style="font-family:'Cinzel',serif; font-size:1.6rem; margin:0 0 6px 0;">
+    📍 Fairs Around You
+  </h2>
+
+<div id="locationStatus"
+     style="font-size:0.95rem; color:#000; margin-bottom:14px;">
+  <span style="font-weight:bold;">Near:</span>
+  <span id="locationLabel">Detecting…</span>
+</div>
+
+
+
+  <div id="locationForm"
+       style="display:none; margin-bottom:18px; background:#111;
+              padding:14px; border-radius:10px;">
+
+    <p style="margin:0 0 10px 0; font-weight:bold;">
+      Set your location
+    </p>
+
+    <input id="zipInput"
+           type="text"
+           placeholder="ZIP code"
+           style="width:120px; padding:8px; margin:4px; border-radius:6px; border:none;" />
+
+    <span style="margin:0 6px;">or</span>
+
+    <input id="cityInput"
+           type="text"
+           placeholder="City"
+           style="width:140px; padding:8px; margin:4px; border-radius:6px; border:none;" />
+
+    <input id="stateInput"
+           type="text"
+           placeholder="State (FL)"
+           maxlength="2"
+           style="width:70px; padding:8px; margin:4px; border-radius:6px; border:none;" />
+
+    <div style="margin-top:10px;">
+      <button onclick="applyManualLocation()"
+              style="padding:8px 16px; border-radius:8px;
+                     border:none; background:#d4af37; font-weight:bold; cursor:pointer;">
+        Apply
+      </button>
+    </div>
+  </div>
+
+  <div style="margin:0 0 8px 0; color:#000;">
+  <label for="radiusSelect" style="margin-right:8px;">Distance:</label>
+<select id="radiusSelect"
+        style="padding:8px 10px; border-radius:8px; border:none; font-weight:bold;">
+  <option value="50" selected>50 miles</option>
+  <option value="75">75 miles</option>
+  <option value="100">100 miles</option>
+  <option value="200">200 miles</option>
+</select>
+
+
+</div>
+<p id="nearbyFairsMessage" style="margin:14px 0 0 0;">
+  Waiting for location…
+</p>
+
+<div id="nearbyFairsResults" style="margin-top:14px;"></div>
+
+</div>
+
+<script>
+function toggleLocationForm() {
+  const form = document.getElementById('locationForm');
+  form.style.display = (form.style.display === 'none') ? 'block' : 'none';
+}
+
+function applyManualLocation() {
+  const zip = document.getElementById('zipInput').value.trim();
+  const city = document.getElementById('cityInput').value.trim();
+  const state = document.getElementById('stateInput').value.trim().toUpperCase();
+
+  if (!zip && !(city && state)) {
+    alert('Enter a ZIP code or City + State');
+    return;
+  }
+
+  document.getElementById('locationStatus').innerHTML =
+    `Using manual location
+     <button onclick="toggleLocationForm()"
+             style="margin-left:10px; padding:4px 10px; border-radius:6px;
+                    border:none; cursor:pointer; font-weight:bold;">
+       Change
+     </button>`;
+
+  document.getElementById('nearbyFairsMessage').innerText =
+    'Location set. Searching nearby fairs…';
+
+  document.getElementById('locationForm').style.display = 'none';
+
+  window.__manualLocation = { zip, city, state };
+  loadNearbyFairsCard({ source: "manual" });
+
+}
+</script>
+
+<!-- ===== FAIR OF THE MONTH: edit only the FAIRS list below ===== -->
+<div id="fairOfMonthWrap"></div>
+
+<script>
+(function fairOfTheMonth() {
+  // ===== CONFIG: add, remove or edit fairs here =====
+  const FAIRS = [
+    {
+      id:        1018,   // Sarasota
+      name:      "Sarasota Medieval Fair",
+      image:     "https://www.sarasotamedievalfair.com/_wss/clients/270/assets/c270_homepage_slideshow/20250728105204691.jpeg",
+      showFrom:  "2026-11-24",
+      showUntil: "2026-12-07"
+    },
+    {
+      id:        990,   // Orlando
+      name:      "Orlando Renaissance Festival",
+      image:     "https://www.orlandorenaissancefestival.com/uploads/1/3/2/1/132145859/published/untitled-72-x-25-in-1.png?1772808545",
+      showFrom:  "2026-12-04",
+      showUntil: "2026-12-21"
+    }
+  ];
+  // ===================================================
+
+  const now  = new Date();
+  const wrap = document.getElementById("fairOfMonthWrap");
+
+  FAIRS.forEach(f => {
+    if (!f.id) return;
+    const start = new Date(f.showFrom  + "T00:00:00");
+    const end   = new Date(f.showUntil + "T23:59:59");
+    if (now < start || now > end) return;
+
+    const a = document.createElement("a");
+    a.href = "/fairs/fair_detail.html?id=" + encodeURIComponent(f.id);
+    a.style.cssText = "display:block; text-decoration:none; background:rgba(214,197,126,0.88); " +
+      "border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); margin:20px auto 40px auto; " +
+      "padding:26px; max-width:700px; text-align:center; color:#000;";
+    const imgHtml = f.image
+      ? '<img loading="lazy" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; display:block; margin-bottom:12px;" />'
+      : '';
+    a.innerHTML =
+      '<h2 style="font-family:\'Cinzel\',serif; font-size:1.4rem; margin:0 0 4px 0;">🏰 Fair of the Month</h2>' +
+      '<div style="font-family:\'Cinzel\',serif; font-size:1.2rem; font-weight:bold; margin-bottom:12px;"></div>' +
+      imgHtml +
+      '<div style="font-size:0.95rem; font-weight:bold;">Tap to view this fair →</div>';
+    a.children[1].textContent = f.name;
+    if (f.image) { a.children[2].src = f.image; a.children[2].alt = f.name; }
+    wrap.appendChild(a);
+  });
+})();
+</script>
+
+<div style="display:flex; gap:20px; max-width:700px; margin:40px auto; flex-wrap:wrap;">
+  <div id="spotlightCard1"
+       style="background:rgba(214,197,126,0.88); border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+              padding:26px; text-align:center; color:#000; flex:1; min-width:280px;">
+    Loading featured vendor/performer...
+  </div>
+  <div id="spotlightCard2"
+       style="background:rgba(214,197,126,0.88); border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3);
+              padding:26px; text-align:center; color:#000; flex:1; min-width:280px;">
+    Loading featured vendor/performer...
+  </div>
+</div>
+
+
+
+
+  <section id="about-fairquest" style="max-width: 760px; margin: 36px auto; padding: 0 18px; text-align: left;">
+    <h2 style="font-family:'Cinzel',serif; margin:0 0 12px 0; font-size:1.7rem;">What FairQuest Actually Does</h2>
+    <p>
+      FairQuest is a practical tool for finding Renaissance fairs and planning a visit. We maintain a
+      growing index of fairs with dates, location details, web links, and application links for
+      vendors, performers, and food vendors. Each listing aims to answer the basics quickly:
+      <em>when it runs, where it is, and who to contact</em>.
+    </p>
+    <p>
+      For organizers, we provide direct application paths (vendor, performer, food) and a way to keep
+      their information current. For visitors, we focus on clear maps, simple schedules, and
+      mobile-friendly pages that load fast.
+    </p>
+    <p>
+      This site is edited manualy. When we don’t have an official source, we label it, and we replace
+      info as soon as organizers publish updates. If you spot an error or your fair is missing, tell us:
+      we fix records, not just pages.
+    </p>
+<section style="max-width:760px;margin:40px auto;padding:0 18px;text-align:left;">
+  <h2 style="font-family:'Cinzel',serif;margin-bottom:12px;font-size:1.7rem;">How To Apply as a Vendor or Performer</h2>
+  <p>
+    Vendors and performers can apply directly through FairQuest using the buttons on the main page. 
+    Each option—Vendor, Performer, or Food Vendor—opens its own short form. Once the form is submitted, 
+    your application goes to review. After approval, your profile and booth details automatically appear 
+    under the fairs you selected, so visitors can find you when they search those fairs.
+  </p>
+  <p>
+    Before applying, make sure to <strong>sign up</strong> and verify your email. Verified accounts help us 
+    confirm who is managing each listing. After you log in, the system keeps track of your applications so 
+    you can check their status any time. Just click <em>Log In</em> at the bottom of the page, and you’ll 
+    see an “Applications” link showing where you’ve applied and what’s been approved.
+  </p>
+  <p>
+    If you need to add a new fair that isn’t listed yet, you can submit it during your application. 
+    Our review team checks each entry to keep information accurate for everyone.
+  </p>
+</section>
+
+    <div style="margin-top:14px; text-align:center;">
+      <a href="/fairs/explore.html" class="btn explore-btn" style="display:inline-block; margin:6px;">Explore Fairs</a>
+      <a href="/how_to/help_center.html" class="btn" style="display:inline-block; margin:6px;">Help Center</a>
+      <a href="/faq.html" class="btn" style="display:inline-block; margin:6px;">FAQ</a>
+    </div>
+  </section>
+
+<section style="max-width:760px;margin:40px auto;padding:0 18px;text-align:left;">
+  <h2 style="font-family:'Cinzel',serif;margin-bottom:12px;font-size:1.7rem;">Behind FairQuest</h2>
+  <p>
+    FairQuest was created by Renaissance-fair enthusiasts who wanted one reliable source
+    for discovering events, performers, and merchants across the country.
+    Our small team verifies fair listings manually, adds new vendors weekly,
+    and keeps information fresh so you can plan your magical weekends with confidence.
+  </p>
+  <p>
+    Each update you see on this site represents direct communication with event organizers,
+    crafters, and performers who make the fairs come alive. We believe every artisan
+    and entertainer deserves to be found easily — and FairQuest helps make that happen.
+  </p>
+</section>
+
+  
+
+
+
+  <div id="earlyTesterCard" style="margin: 40px auto; padding: 26px; background: rgba(214,197,126,0.88); color: #3b1f1f; max-width: 700px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-align: center;">
+    Loading rewards...
+  </div>
+
+
+
+  <footer>
+    <a href="terms.html">Terms</a> |
+    <a href="privacy.html">Privacy</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="faq.html">FAQ</a> |
+
+    <div class="social-icons">
+      <a href="https://www.facebook.com/fairquestapp/" target="_blank" aria-label="Facebook">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/YourFairQuestPage" target="_blank" aria-label="Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.72 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.21.6 1.76 1.15.55.55.9 1.1 1.15 1.76.25.64.42 1.37.47 2.43C21.99 8.94 22 9.28 22 12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43-.26.66-.6 1.21-1.15 1.76-.55.55-1.1.9-1.76 1.15-.64.25-1.37.42-2.43.47C15.06 21.99 14.72 22 12 22s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47-.66-.26-1.21-.6-1.76-1.15-.55-.55-.9-1.1-1.15-1.76-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.21 1.15-1.76.55-.55 1.1-.9 1.76-1.15.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.28 2 12 2zm0 1.8c-2.67 0-2.99.01-4.04.06-.87.04-1.34.18-1.65.3-.42.16-.71.35-1.02.66-.31.31-.5.6-.66 1.02-.12.31-.26.78-.3 1.65C4.28 8.68 4.27 9 4.27 12s.01 3.32.06 4.37c.04.87.18 1.34.3 1.65.16.42.35.71.66 1.02.31.31.6.5 1.02.66.31.12.78.26 1.65.3 1.05.05 1.37.06 4.04.06s2.99-.01 4.04-.06c.87-.04 1.34-.18 1.65-.3.42-.16.71-.35 1.02-.66.31-.31.5-.6.66-1.02.12-.31.26-.78.3-1.65.05-1.05.06-1.37.06-4.37s-.01-3.32-.06-4.37c-.04-.87-.18-1.34-.3-1.65-.16-.42-.35-.71-.66-1.02-.31-.31-.6-.5-1.02-.66-.31-.12-.78-.26-1.65-.3-1.05-.05-1.37-.06-4.04-.06zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.8a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zm5.2-2.9a1.17 1.17 0 110 2.34 1.17 1.17 0 010-2.34z"/></svg>
+      </a>
+    </div>
+
+    <p>If you're searching for the Fair Quest app — you're in the right place!</p>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<style>
+#resetPasswordModal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+#resetPasswordModal .modal-content {
+  background: #fdf7e1;
+  color: #3b1f1f;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 400px;
+  text-align: center;
+}
+#resetPasswordModal input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+#resetPasswordModal button {
+  padding: 12px 20px;
+  background: #b73239;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+
+<div id="resetPasswordModal">
+  <div class="modal-content">
+    <h3>Set Your Password</h3>
+    <p>Create a new password for your FairQuest account:</p>
+
+    <div style="position: relative;">
+      <input type="password" id="newPassword" placeholder="New password" />
+      <span onclick="togglePassword('newPassword')" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">👁️</span>
+    </div>
+
+    <div style="position: relative; margin-top: 10px;">
+      <input type="password" id="confirmPassword" placeholder="Confirm password" />
+      <span onclick="togglePassword('confirmPassword')" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer;">👁️</span>
+    </div>
+
+    <button onclick="submitNewPassword()">Set Password</button>
+  </div>
+</div>
+
+<script>
+async function updateMenuBar(sessionData) {
+  const menuRight = document.getElementById("menuRight");
+
+  if (!menuRight) return;
+
+  const isLoggedIn = sessionData?.session?.user != null;
+
+  const feedbackBtn = `<a class="menu-btn" href="#" onclick="openFeedbackModal(); return false;">📣 Feedback</a>`;
+
+  if (!isLoggedIn) {
+    menuRight.innerHTML = `
+      ${feedbackBtn}
+      <a href="/user_login.html">Sign In</a>
+      <a href="/user_login.html">Sign Up</a>
+    `;
+    return;
+  }
+
+  const email = sessionData.session.user.email;
+
+  menuRight.innerHTML = `
+    ${feedbackBtn}
+    <a href="/profile/index.html">Profile</a>
+    <a href="#" onclick="logout()">Logout</a>
+  `;
+
+  document.getElementById("menuEmail").innerHTML = `${email}`;
+}
+</script>
+
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  'https://awtbjuiqgtdydsqzimul.supabase.co',
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3dGJqdWlxZ3RkeWRzcXppbXVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE0OTY4MDgsImV4cCI6MjA1NzA3MjgwOH0.ES0B3O_M0dHaMHMutpkXvThMVMwIUxPqL1cvM1J2kUQ'
+);
+async function openSocial() {
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const user = sessionData?.session?.user;
+
+  if (!user) {
+    alert('🔒 Please log in to access Social.');
+    window.location.href = '/user_login.html?redirect=/social/index.html';
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from('app_users')
+    .select('username, first_name, last_name')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error('Social profile setup check error:', error);
+    alert('Error checking your social profile setup.');
+    return;
+  }
+
+  const hasUsername = !!data?.username?.trim();
+  const hasFirstName = !!data?.first_name?.trim();
+  const hasLastName = !!data?.last_name?.trim();
+
+  if (!hasUsername || !hasFirstName || !hasLastName) {
+    window.location.href = '/social/profile/profilesetup.html';
+    return;
+  }
+
+  window.location.href = '/social/index.html';
+}
+
+
+async function reverseGeocodeCityState(lat, lon) {
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+    const res = await fetch(url, { headers: { "Accept": "application/json" } });
+    if (!res.ok) return null;
+
+    const json = await res.json();
+    const a = json.address || {};
+
+    const city = a.city || a.town || a.village || a.hamlet || a.county || null;
+    const state = a.state_code || (a.state ? String(a.state).slice(0, 2).toUpperCase() : null);
+
+    if (!city || !state) return null;
+    return `${city}, ${state}`;
+  } catch (e) {
+    console.warn("reverseGeocodeCityState failed:", e);
+    return null;
+  }
+}
+
+function formatNearbyFairDate(dateStr) {
+  if (!dateStr) return "";
+  const parts = String(dateStr).split("-");
+  if (parts.length !== 3) return dateStr;
+
+  const [year, month, day] = parts;
+  return `${month}-${day}-${year.slice(-2)}`;
+}
+
+async function loadNearbyFairsCard(options = {}) {
+  const locationLabelEl = document.getElementById("locationLabel");
+  const msgEl = document.getElementById("nearbyFairsMessage");
+  const resultsEl = document.getElementById("nearbyFairsResults");
+  const radiusSelect = document.getElementById("radiusSelect");
+
+  if (!locationLabelEl || !msgEl || !resultsEl || !radiusSelect) return;
+
+  window.__nearbyFairsCache = window.__nearbyFairsCache || {
+    userLat: null,
+    userLon: null
+  };
+
+  const defaultRadius = 50;
+
+  const clearResults = () => {
+    resultsEl.innerHTML = "";
+    window.__nearbyFairsCache.userLat = null;
+    window.__nearbyFairsCache.userLon = null;
+  };
+
+  const renderCard = (f) => {
+    const miles = Math.round(f.distance_miles);
+    const startDate = formatNearbyFairDate(f.start_date);
+    const endDate = formatNearbyFairDate(f.end_date);
+    const dateLine = (startDate && endDate) ? `${startDate} – ${endDate}` : "";
+    return `
+<a href="/fairs/fair_detail.html?id=${f.id}" style="display:block; text-align:left; padding:14px 16px; background:rgba(30,18,8,0.75); border-radius:10px; margin:10px 0; color:#ffffff; border: 1px solid rgba(201,168,76,0.3); text-decoration:none;">
+  <div style="font-weight:bold;">
+    ${f.name}
+  </div>
+
+  <div style="margin-top:6px;">
+    ${f.city}, ${f.state} · <strong>${miles} mi</strong>
+  </div>
+
+  ${dateLine ? `<div style="margin-top:6px;">${dateLine}</div>` : ``}
+
+</a>
+`;
+  };
+
+  const render = (fairs, radiusMiles) => {
+    resultsEl.innerHTML = "";
+    window.__nearbyFairsCache.allResults = fairs || [];
+
+    if (!fairs || fairs.length === 0) {
+      msgEl.innerText = `No fairs found within ${radiusMiles} miles.`;
+      return;
+    }
+
+    msgEl.innerText = `Showing fairs within ${radiusMiles} miles:`;
+
+    const initial = fairs.slice(0, 3);
+    resultsEl.innerHTML = initial.map(renderCard).join("");
+
+    if (fairs.length > 3) {
+      const showMoreBtn = document.createElement("button");
+      showMoreBtn.textContent = `Show More (${fairs.length - 3} more)`;
+      showMoreBtn.style.cssText = "margin-top:10px; padding:10px 20px; border-radius:8px; border:none; background:#d4af37; font-weight:bold; cursor:pointer;";
+      showMoreBtn.onclick = () => {
+        resultsEl.innerHTML = fairs.map(renderCard).join("");
+      };
+      resultsEl.appendChild(showMoreBtn);
+    }
+  };
+
+  const fetchAndRenderNearby = async (lat, lon, radius) => {
+    msgEl.innerText = "Searching nearby fairs…";
+    try {
+      const { data, error } = await supabaseClient.rpc("app_get_nearby_fairs", {
+        p_lat: lat,
+        p_lng: lon,
+        p_radius_miles: radius
+      });
+
+      if (error) throw new Error(error.message);
+
+      render(data, radius);
+    } catch (e) {
+      console.error(e);
+      resultsEl.innerHTML = "";
+      msgEl.innerText = "Unexpected error loading nearby fairs.";
+    }
+  };
+
+  if (!radiusSelect.__listenerAttached) {
+    radiusSelect.addEventListener("change", () => {
+      const cache = window.__nearbyFairsCache;
+      if (cache.userLat == null || cache.userLon == null) return;
+      fetchAndRenderNearby(cache.userLat, cache.userLon, Number(radiusSelect.value));
+    });
+    radiusSelect.__listenerAttached = true;
+  }
+
+  if (!radiusSelect.value) radiusSelect.value = String(defaultRadius);
+
+  if (options.source === "manual") {
+    clearResults();
+
+    const manual = window.__manualLocation || {};
+    const zip = (manual.zip || "").trim();
+    const city = (manual.city || "").trim();
+    const state = (manual.state || "").trim().toUpperCase();
+
+    msgEl.innerText = "Location set. Searching nearby fairs…";
+
+    try {
+      let userLat = null;
+      let userLon = null;
+      let label = "";
+
+      if (zip) {
+        label = zip;
+        const geoUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&postalcode=${encodeURIComponent(zip)}&limit=1`;
+        const res = await fetch(geoUrl, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error("ZIP lookup failed");
+        const json = await res.json();
+        if (!json || !json[0]) throw new Error("ZIP not found");
+        userLat = Number(json[0].lat);
+        userLon = Number(json[0].lon);
+      } else {
+        if (!(city && state)) throw new Error("Missing city/state");
+        label = `${city}, ${state}`;
+        const geoUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=us&q=${encodeURIComponent(label)}&limit=1`;
+        const res = await fetch(geoUrl, { headers: { "Accept": "application/json" } });
+        if (!res.ok) throw new Error("City lookup failed");
+        const json = await res.json();
+        if (!json || !json[0]) throw new Error("City not found");
+        userLat = Number(json[0].lat);
+        userLon = Number(json[0].lon);
+      }
+
+      window.__nearbyFairsCache.userLat = userLat;
+      window.__nearbyFairsCache.userLon = userLon;
+
+      locationLabelEl.innerText = label;
+
+      await fetchAndRenderNearby(userLat, userLon, Number(radiusSelect.value || defaultRadius));
+    } catch (e) {
+      console.error(e);
+      clearResults();
+      locationLabelEl.innerText = "Manual location failed";
+      msgEl.innerText = "Could not find that ZIP/city. Please try again.";
+    }
+
+    return;
+  }
+
+  if (!("geolocation" in navigator)) {
+    clearResults();
+    locationLabelEl.innerText = "Location unavailable";
+    msgEl.innerText = "Location is not available. Click Change and enter ZIP or City + State.";
+    return;
+  }
+
+  msgEl.innerText = "Requesting your location…";
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      try {
+        const userLat = pos.coords.latitude;
+        const userLon = pos.coords.longitude;
+
+        window.__nearbyFairsCache.userLat = userLat;
+        window.__nearbyFairsCache.userLon = userLon;
+
+        locationLabelEl.innerText = "Finding city…";
+        const cityState = await reverseGeocodeCityState(userLat, userLon);
+        locationLabelEl.innerText = cityState || `${userLat.toFixed(4)}, ${userLon.toFixed(4)}`;
+
+        radiusSelect.value = String(defaultRadius);
+        await fetchAndRenderNearby(userLat, userLon, defaultRadius);
+      } catch (e) {
+        console.error(e);
+        clearResults();
+        msgEl.innerText = "Unexpected error loading nearby fairs.";
+      }
+    },
+    (err) => {
+      console.warn("Geolocation error:", err);
+      clearResults();
+      locationLabelEl.innerText = "Location blocked";
+      msgEl.innerText = "Location permission is blocked. Click Change and enter ZIP or City + State.";
+    },
+    { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+  );
+}
+
+
+function renderSpotlightCard(cardId, item) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+
+  const websiteBtn = item.website
+    ? `<a href="${item.website}" target="_blank" rel="noopener"
+         style="display:inline-block; margin-top:6px; padding:12px 20px;
+                background-color:#d4af37; color:#000; font-weight:bold;
+                border-radius:8px; text-decoration:none;">
+         🌐 Visit Website
+       </a>`
+    : "";
+
+const detailUrl = `/vendor_performer/vp_detail.html?vpa_id=${encodeURIComponent(item.application_id)}`;
+  card.innerHTML = `
+    <h2 style="font-family:'Cinzel',serif; font-size:1.4rem; margin-bottom:12px;">
+      🎉 Featured Vendor / Performer
+    </h2>
+    <a href="${detailUrl}" style="font-size:1.1rem; margin-bottom:12px; color:#000; font-weight:bold; display:block; text-decoration:none;">
+      ${item.name}
+    </a>
+    <a href="${detailUrl}">
+      <img src="${item.photo_url}"
+           alt="${item.name}"
+           loading="lazy"
+           decoding="async"
+           style="width:100%; height:220px; object-fit:contain; border-radius:10px; margin-bottom:20px; background:#000; display:block;" />
+    </a>
+    <p style="font-size:1rem; margin:0 auto 20px auto;">
+      ${item.description}
+    </p>
+    ${websiteBtn}
+  `;
+}
+
+async function loadSpotlights() {
+  const { data: data1, error: error1 } = await supabaseClient.rpc("get_next_web_spotlight");
+
+  if (error1) {
+    console.error("Spotlight card 1 error:", error1);
+    return;
+  }
+
+  const item1 = Array.isArray(data1) ? data1[0] : data1;
+  if (!item1) return;
+
+  renderSpotlightCard("spotlightCard1", item1);
+
+  const { data: data2, error: error2 } = await supabaseClient.rpc("get_next_web_spotlight", { exclude_id: item1.id });
+
+  if (error2) {
+    console.error("Spotlight card 2 error:", error2);
+    return;
+  }
+
+  const item2 = Array.isArray(data2) ? data2[0] : data2;
+  if (item2) renderSpotlightCard("spotlightCard2", item2);
+}
+
+loadSpotlights();
+</script>
+<script>
+
+async function loadEarlyTesterCard(sessionData) {
+  const card = document.getElementById('earlyTesterCard');
+  
+  const isLoggedIn = sessionData?.session?.user != null;
+
+  let userCount = 50; 
+
+  if (isLoggedIn) {
+    card.innerHTML = `
+      <h3 style="color:#111;">🎉 Welcome to FairQuest!</h3>
+      <p style="color:#111;">You're logged in! Thank you for being part of our journey!</p>
+      <div style="margin-top: 20px;">
+        <a href="/profile/index.html" class="btn" style="background: #4CAF50; color: white;">🏰 My Profile</a>
+        <button onclick="logout()" style="margin-left: 10px; padding: 10px 20px; background: #b73239; color: white; border: none; border-radius: 8px;">🚪 Log Out</button>
+      </div>
+    `;
+   } else {
+    card.innerHTML = `
+      <h3 style="color:#111;">🪄 Create Your FairQuest Account</h3>
+      <p style="color:#111;">Log in or sign up to start discovering fairs, applying as a vendor or performer, and joining our growing community.</p>
+      <a href="/user_login.html" class="btn" style="background: #5b2a86; color: white;">Log In / Sign Up</a>
+    `;
+  }
+
+}
+
+
+async function checkIfUserApplied(sessionData) {
+  const isLoggedIn = sessionData?.session?.user != null;
+  if (!isLoggedIn) return;
+
+  const { data, error } = await supabaseClient.rpc('get_my_application_portal_flags');
+
+  if (error) {
+    console.error('Error checking application flags:', error);
+    return;
+  }
+
+  if (data?.has_performer_approved) {
+    const pBtn = document.getElementById('performerButton');
+    pBtn.innerText = '🎭 Performer Portal';
+    pBtn.href = 'vendor_performer/performer/index.html';
+    pBtn.removeAttribute('onclick');
+  }
+
+  if (data?.has_vendor_approved) {
+    const vBtn = document.getElementById('vendorButton');
+    vBtn.innerText = '🧺 Vendor Portal';
+    vBtn.href = 'vendor_performer/vendor/index.html';
+    vBtn.removeAttribute('onclick');
+  }
+
+  // ── Artist test-access gate (Artist List only — Apply Artist stays open to everyone) ──
+  const userId = sessionData.session.user.id;
+  const { data: userRow } = await supabaseClient
+    .from('app_users')
+    .select('artist_test')
+    .eq('id', userId)
+    .maybeSingle();
+
+  if (userRow?.artist_test) {
+    document.getElementById('artistListButton').style.display = '';
+  }
+
+   const { data: artistRow } = await supabaseClient
+    .from('ar_artist')
+    .select('artist_id, setup_completed')
+    .eq('user_id', userId)
+    .maybeSingle();
+
+  if (artistRow) {
+    const aBtn = document.getElementById('artistButton');
+    aBtn.innerText = '🎨 Artist Portal';
+    aBtn.href = artistRow.setup_completed
+      ? `/artist/artist_profile.html?id=${encodeURIComponent(artistRow.artist_id)}`
+      : '/artist/artist_setup.html';
+    aBtn.removeAttribute('onclick');
+  }
+}
+async function checkSocialAccess(sessionData) {
+
+  const user = sessionData?.session?.user;
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from('app_users')
+    .select('gh_plan_tier')
+    .eq('id', user.id)
+    .single();
+
+  if (error) {
+    console.error('Plan check error:', error);
+    return;
+  }
+
+if (data?.gh_plan_tier === 'full') {
+  const btn = document.getElementById('socialButton');
+  if (btn) btn.style.display = 'inline-block';
+
+  const topBtn = document.getElementById('topMenuSocialButton');
+  if (topBtn) topBtn.style.display = 'inline-block';
+}
+}
+
+async function logout() {
+  await supabaseClient.auth.signOut();
+  window.location.href = '/';
+}
+
+function trackExploreFairs(e) {
+  e.preventDefault();
+  gtag('event', 'fair_button_click', {
+    event_category: 'navigation',
+    event_label: 'Explore Fairs'
+  });
+  setTimeout(() => {
+    window.location.href = "/fairs/explore.html";
+  }, 300);
+}
+if (window.location.hash.includes('access_token=') && window.location.hash.includes('type=recovery')) {
+  document.getElementById('resetPasswordModal').style.display = 'flex';
+}
+
+async function submitNewPassword() {
+  const password = document.getElementById('newPassword').value.trim();
+  const confirm = document.getElementById('confirmPassword').value.trim();
+
+  if (password.length < 6) {
+    alert('Password must be at least 6 characters.');
+    return;
+  }
+
+  if (password !== confirm) {
+    alert('Passwords do not match.');
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({ password });
+
+  if (error) {
+    alert('Error: ' + error.message);
+  } else {
+    alert('Password updated successfully!');
+    document.getElementById('resetPasswordModal').style.display = 'none';
+  }
+}
+
+function togglePassword(id) {
+  const input = document.getElementById(id);
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+function showResetPromptIfFirstLogin() {
+  const hash = window.location.hash;
+  if (hash.includes('access_token') && hash.includes('type=signup')) {
+    document.getElementById('resetPromptModal').style.display = 'block';
+  }
+}
+
+function closeResetPrompt() {
+  document.getElementById('resetPromptModal').style.display = 'none';
+  window.location.hash = '';
+  setTimeout(() => location.reload(), 200);
+}
+
+showResetPromptIfFirstLogin();
+
+supabaseClient.auth.getUser().then(({ data }) => {
+  const email = data?.user?.email;
+  if (email) {
+    document.getElementById('inviteEmail').textContent = `Set a password for: ${email}`;
+  }
+});
+
+supabaseClient.auth.getSession().then(({ data: sessionData }) => {
+  loadEarlyTesterCard(sessionData);
+  checkIfUserApplied(sessionData);
+  updateMenuBar(sessionData);
+  checkSocialAccess(sessionData);
+});
+loadNearbyFairsCard();
+
+
+
+
+
+</script>
+<script>
+async function requireLoginAndRedirect(destination) {
+  const { data: sessionData } = await supabaseClient.auth.getSession();
+  const isLoggedIn = sessionData?.session?.user != null;
+
+  if (isLoggedIn) {
+    window.location.href = destination;
+  } else {
+    alert('🔒 Please log in or sign up first!');
+    window.location.href = '/user_login.html?redirect=' + encodeURIComponent(destination);
+  }
+}
+</script>
+
+<div id="resetPromptModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.7); z-index:9999;">
+  <div style="background:#fff; color:#000; padding:30px; border-radius:8px; max-width:400px; margin:100px auto; text-align:center;">
+    <h3>Welcome!</h3>
+<p id="inviteEmail">Setting up your account...</p>
+    <a href="/profile/reset-password.html" class="btn" style="margin-top: 20px;">Set Password</a>
+    <br><br>
+    <button onclick="closeResetPrompt()">Close</button>
+  </div>
+</div>
+<!-- ── APP TESTING INVITE MODAL ── -->
+<div id="testInviteModal">
+  <div class="beta-box">
+    <h3>🧪 Help Us Test the App!</h3>
+    <p>
+      Already have a FairQuest account? You're eligible to join our closed
+      testing group for the app — tap below to get started.<br><br>
+      Don't have an account yet? Send us a message and we'll get you set up.
+    </p>
+    <div class="test-actions">
+      <a class="test-btn-join" href="https://play.google.com/apps/testing/com.fairquest.app" target="_blank" rel="noopener">Join Testing</a>
+      <a class="test-btn-message" href="contact.html">Send a Message</a>
+    </div>
+    <button class="test-close" onclick="closeTestInvite()">Maybe later</button>
+  </div>
+</div>
+
+<!-- ── FEEDBACK MODAL ── -->
+<div id="feedbackModal">
+  <div class="feedback-box">
+    <h3>📣 Send Feedback</h3>
+    <div class="fb-page-tag">📄 Page: Home</div>
+    <div id="fbAnonFields">
+      <label>Your Name</label>
+      <input type="text" id="fbName" placeholder="Your name" />
+      <label>Your Email</label>
+      <input type="email" id="fbEmail" placeholder="your@email.com" />
+    </div>
+    <label>What did you notice?</label>
+    <textarea id="fbMessage" placeholder="Describe the issue or feedback…"></textarea>
+    <div class="fb-actions">
+      <button class="fb-btn-cancel" onclick="closeFeedbackModal()">Cancel</button>
+      <button class="fb-btn-send" onclick="submitFeedback()">Send Feedback</button>
+    </div>
+    <div class="fb-status" id="fbStatus"></div>
+  </div>
+</div>
+
+<script>
+// ── PAGE ID ──────────────────────────────────────────────
+const PAGE_ID   = 'home';
+const PAGE_NAME = 'Home';
+
+// ── APP TESTING INVITE (turned off — remove the // below to turn it back on) ──
+// document.getElementById('testInviteModal').style.display = 'flex';
+function closeTestInvite() {
+  document.getElementById('testInviteModal').style.display = 'none';
+}
+
+// ── FEEDBACK MODAL ───────────────────────────────────────
+async function openFeedbackModal() {
+  const modal = document.getElementById('feedbackModal');
+  const anonFields = document.getElementById('fbAnonFields');
+
+  // Check if logged in — if so, hide anon fields
+  try {
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const user = sessionData?.session?.user;
+    if (user) {
+      anonFields.style.display = 'none';
+    } else {
+      anonFields.style.display = 'block';
+    }
+  } catch(e) {
+    anonFields.style.display = 'block';
+  }
+
+  document.getElementById('fbMessage').value = '';
+  document.getElementById('fbStatus').style.display = 'none';
+  modal.style.display = 'flex';
+}
+
+function closeFeedbackModal() {
+  document.getElementById('feedbackModal').style.display = 'none';
+}
+
+async function submitFeedback() {
+  const message = document.getElementById('fbMessage').value.trim();
+  if (!message) { alert('Please enter your feedback.'); return; }
+
+  const statusEl = document.getElementById('fbStatus');
+  statusEl.style.display = 'none';
+
+  let userId = null, userName = null, userEmail = null;
+
+  try {
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const user = sessionData?.session?.user;
+
+    if (user) {
+      userId = user.id;
+      // Pull name + email from userapp table
+      const { data: profile } = await supabaseClient
+        .from('app_users')
+        .select('first_name, last_name, email')
+        .eq('id', user.id)
+        .maybeSingle();
+
+      if (profile) {
+        userName  = [profile.first_name, profile.last_name].filter(Boolean).join(' ') || null;
+        userEmail = profile.email || user.email || null;
+      } else {
+        userEmail = user.email || null;
+      }
+    } else {
+      userName  = document.getElementById('fbName').value.trim() || null;
+      userEmail = document.getElementById('fbEmail').value.trim() || null;
+    }
+  } catch(e) {
+    userName  = document.getElementById('fbName')?.value.trim() || null;
+    userEmail = document.getElementById('fbEmail')?.value.trim() || null;
+  }
+
+  const { error } = await supabaseClient.from('web_feedback').insert({
+    page_id:    PAGE_ID,
+    page_name:  PAGE_NAME,
+    message:    message,
+    user_id:    userId,
+    user_name:  userName,
+    user_email: userEmail
+  });
+
+  if (error) {
+    statusEl.textContent = '❌ Error sending feedback. Please try again.';
+    statusEl.style.color = '#f4a0a0';
+    statusEl.style.display = 'block';
+    console.error(error);
+    return;
+  }
+
+  statusEl.textContent = '✅ Feedback sent! Thank you!';
+  statusEl.style.color = '#a0e0a0';
+  statusEl.style.display = 'block';
+  setTimeout(() => closeFeedbackModal(), 2000);
+}
+
+// Close modals on backdrop click
+document.getElementById('feedbackModal').addEventListener('click', function(e) {
+  if (e.target === this) closeFeedbackModal();
+});
+</script>
+<!-- ===== CHRISTMAS: logo swap + idle snow. Edit only the dates below ===== -->
+<script>
+(function christmasTheme() {
+  // ===== CONFIG =====
+  const XMAS_FROM  = "2026-12-04";   // first day (YYYY-MM-DD)
+  const XMAS_UNTIL = "2026-12-27";   // last day (YYYY-MM-DD)
+  const XMAS_LOGO  = "/images/FQchrismas.jpg";
+  const IDLE_MS    = 1000;           // milliseconds of no activity before snow starts
+  // ==================
+
+  const now = new Date();
+  if (now < new Date(XMAS_FROM + "T00:00:00") || now > new Date(XMAS_UNTIL + "T23:59:59")) return;
+
+  const logo = document.getElementById("siteLogo");
+  if (logo) logo.src = XMAS_LOGO;
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "position:fixed; inset:0; width:100%; height:100%; pointer-events:none; " +
+    "z-index:9998; opacity:0; transition:opacity 0.6s ease;";
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+
+  let W = 0, H = 0, flakes = [], running = false, raf = null, idleTimer = null;
+  const COUNT = window.innerWidth < 768 ? 35 : 80;
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function makeFlake() {
+    return { x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 2.5,
+             s: 0.6 + Math.random() * 1.2, d: Math.random() * Math.PI * 2 };
+  }
+  function init() { resize(); flakes = Array.from({ length: COUNT }, makeFlake); }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,0.9)";
+    ctx.beginPath();
+    flakes.forEach(f => {
+      f.d += 0.01;
+      f.y += f.s;
+      f.x += Math.sin(f.d) * 0.6;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    raf = requestAnimationFrame(draw);
+  }
+
+  function startSnow() {
+    if (running) return;
+    running = true;
+    canvas.style.opacity = "1";
+    draw();
+  }
+  function stopSnow() {
+    if (!running) return;
+    running = false;
+    canvas.style.opacity = "0";
+    setTimeout(() => {
+      if (!running) { cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); }
+    }, 650);
+  }
+  function activity() {
+    stopSnow();
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(startSnow, IDLE_MS);
+  }
+
+  init();
+  window.addEventListener("resize", init);
+  ["mousemove", "mousedown", "wheel", "scroll", "touchstart", "touchmove", "keydown"]
+    .forEach(ev => window.addEventListener(ev, activity, { passive: true }));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopSnow(); else activity(); });
+  activity();
+})();
+</script>
+
+</body>
+</html>
